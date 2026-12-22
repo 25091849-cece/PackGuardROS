@@ -1,0 +1,19 @@
+<launch>
+  <arg name="use_camera_node" default="true"/>
+  <arg name="device" default="0"/>
+  <arg name="image_topic" default="/camera/image_raw"/>
+  <arg name="show_image_view" default="true"/>
+
+  <node if="$(arg use_camera_node)" pkg="PackGuardROS" type="camera_node.py" name="camera_node" output="screen">
+    <param name="device" value="$(arg device)"/>
+  </node>
+  <node pkg="PackGuardROS" type="detection_node.py" name="object_detection_node" output="screen">
+    <param name="image_topic" value="$(arg image_topic)"/>
+  </node>
+  <node pkg="PackGuardROS" type="order_management_node.py" name="order_management_node" output="screen"/>
+  <node pkg="PackGuardROS" type="verification_node.py" name="verification_node" output="screen"/>
+  <node pkg="PackGuardROS" type="speech_response_node.py" name="speech_response_node" output="screen"/>
+  <node pkg="PackGuardROS" type="logging_node.py" name="logging_node" output="screen"/>
+  <node if="$(arg show_image_view)" pkg="rqt_image_view" type="rqt_image_view"
+        name="packguard_image_view" args="/packguard/debug_image" output="screen"/>
+</launch>

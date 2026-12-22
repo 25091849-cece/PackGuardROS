@@ -1,0 +1,7 @@
+ultralytics
+openai-whisper
+sounddevice
+pyttsx3
+opencv-python
+rospkg
+catkin_pkg

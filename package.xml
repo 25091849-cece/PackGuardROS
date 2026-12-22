@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>PackGuardROS</name>
+  <version>0.1.0</version>
+  <description>PackGuard: order packing verification with YOLOv8, Whisper and ROS</description>
+  <maintainer email="packguard@example.com">PackGuard team</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>rqt_image_view</exec_depend>
+</package>

@@ -1,0 +1,12 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/mustar/Downloads/heal_o_1/heal_o/catkin_ws/devel/lib/python3/dist-packages",
+        "/home/mustar/catkin_ws/devel/lib/python3/dist-packages",
+        "/opt/ros/noetic/lib/python3/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/mustar/Downloads/heal_o_1/heal_o/catkin_ws/devel/lib/python3/dist-packages",
+        "/home/mustar/catkin_ws/devel/lib/python3/dist-packages",
+        "/opt/ros/noetic/lib/python3/dist-packages"
+    ]
+}

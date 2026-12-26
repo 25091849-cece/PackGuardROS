@@ -1,5 +1,5 @@
 ultralytics
-openai-whisper
+faster-whisper==1.1.0
 sounddevice
 pyttsx3
 opencv-python

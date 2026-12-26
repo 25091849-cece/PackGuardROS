@@ -18,7 +18,8 @@ class TestLogic(unittest.TestCase):
 
     def test_invalid(self):
         for text in ('', 'hello', 'two mangoes', 'add bottles', 'two bottles and three',
-                     'do not add two apples'):
+                     'do not add two apples',
+                     'sorry please repeat for example off two bottles and one awful'):
             self.assertEqual(parse_command(text)[0], 'invalid', text)
 
     def test_correct(self):

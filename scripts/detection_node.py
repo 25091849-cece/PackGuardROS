@@ -6,6 +6,7 @@ import rospy
 from sensor_msgs.msg import Image
 from std_msgs.msg import String
 from ultralytics import YOLO
+from packguard.captions import append_captions
 from packguard.images import to_bgr, to_msg
 from packguard.logic import count_labels
 
@@ -14,6 +15,8 @@ model = YOLO(rospy.get_param('~model', 'yolov8n.pt'))
 confidence = rospy.get_param('~confidence', 0.4)
 latest = None
 pending_request = None
+voice_caption = ''
+response_caption = ''
 state_lock = threading.Lock()
 
 
@@ -21,6 +24,18 @@ def on_image(msg):
     global latest
     with state_lock:
         latest = msg
+
+
+def on_voice_caption(msg):
+    global voice_caption
+    with state_lock:
+        voice_caption = msg.data
+
+
+def on_response(msg):
+    global response_caption
+    with state_lock:
+        response_caption = msg.data
 
 
 def on_control(msg):
@@ -46,6 +61,8 @@ detections = rospy.Publisher('/packguard/detections', String, queue_size=5)
 debug = rospy.Publisher('/packguard/debug_image', Image, queue_size=1, latch=True)
 rospy.Subscriber(rospy.get_param('~image_topic', '/camera/image_raw'), Image, on_image,
                  queue_size=1, buff_size=2 ** 24)
+rospy.Subscriber('/packguard/voice_caption', String, on_voice_caption)
+rospy.Subscriber('/packguard/response', String, on_response)
 rospy.Subscriber('/packguard/control', String, on_control)
 rospy.loginfo('YOLOv8 ready; publishing live detections')
 
@@ -55,16 +72,22 @@ while not rospy.is_shutdown():
     with state_lock:
         msg = latest
         request = pending_request
+        current_voice_caption = voice_caption
+        current_response_caption = response_caption
     if msg is not None and msg.header.stamp != last_processed_stamp:
         result = {'id': request['id']} if request else None
         try:
             found, counts = detect(msg)
-            debug.publish(to_msg(found.plot(), msg.header.stamp))
+            frame = append_captions(found.plot(), current_voice_caption,
+                                    current_response_caption)
+            debug.publish(to_msg(frame, msg.header.stamp))
             if result is not None and msg.header.stamp > request['after']:
                 result['counts'] = counts
         except Exception as error:
             rospy.logerr('Detection failed: %s', error)
-            debug.publish(msg)
+            frame = append_captions(to_bgr(msg), current_voice_caption,
+                                    current_response_caption)
+            debug.publish(to_msg(frame, msg.header.stamp))
             if result is not None and msg.header.stamp > request['after']:
                 result['error'] = str(error)
 

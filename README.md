@@ -16,7 +16,8 @@ The first run downloads both models, so it needs internet.
 ## Run
 Terminal 1:
 
-    roslaunch PackGuardROS packguard.launch
+    roslaunch PackGuardROS packguard.launch # to use laptop camera
+    roslaunch PackGuardROS packguard.launch device:=2 # to use robot camera
 
 This opens the camera view with live YOLO annotations. On a headless system, disable
 the viewer with `show_image_view:=false`; the annotated stream remains available on

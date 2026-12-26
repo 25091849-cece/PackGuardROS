@@ -33,6 +33,13 @@ class TestLogic(unittest.TestCase):
         for detected, missing, excess in cases:
             self.assertEqual(verify(ORDER, detected)[:3], (False, missing, excess))
 
+    def test_discrepancy_message_reports_counts_and_guidance(self):
+        message = verify(ORDER, {'bottle': 1, 'apple': 1})[3]
+        self.assertIn('Expected: two bottles and one apple', message)
+        self.assertIn('detected: one bottle and one apple', message)
+        self.assertIn('Missing: one bottle.', message)
+        self.assertIn('Please add one bottle. Then say check again.', message)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -62,9 +62,16 @@ def verify(expected, detected):
     if not missing and not excess:
         return True, {}, {}, 'Order verified successfully. Ready for packing.'
     actions = []
+    discrepancies = []
     if excess:
+        discrepancies.append('Excess: %s.' % describe(excess))
         actions.append('remove ' + describe(excess))
     if missing:
+        discrepancies.append('Missing: %s.' % describe(missing))
         actions.append('add ' + describe(missing))
-    message = 'Please %s. Then say check again.' % ', and '.join(actions)
+    expected_items = describe(expected) or 'no items'
+    detected_items = describe(detected) or 'no recognized items'
+    message = ('Expected: %s; detected: %s. %s Please %s. Then say check again.'
+               % (expected_items, detected_items, ' '.join(discrepancies),
+                  ', and '.join(actions)))
     return False, missing, excess, message
